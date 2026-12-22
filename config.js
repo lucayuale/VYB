@@ -2,12 +2,12 @@ window.VYB_CONFIG = {
   "defaultLanguage": "en",
   "seo": {
     "title": {
-      "en": "VYB — Web Design Studio for Small Businesses",
-      "es": "VYB — Diseño web para pequeños negocios"
+      "en": "VYB — Business Software, Web Design & Custom Development",
+      "es": "VYB — Software empresarial, diseño web y desarrollo a medida"
     },
     "description": {
-      "en": "Websites for small businesses, designed around your brand. Explore our industry demos and compare Basic, Booking and Custom. Request a quote from VYB.",
-      "es": "Páginas web para pequeños negocios, adaptadas a tu marca. Explorá nuestras demos por rubro, compará Basic, Booking y Personalizada y solicitá presupuesto a VYB."
+      "en": "Meet VYB Connect, our worksite and operations platform. VYB also builds bespoke websites, systems and integrations.",
+      "es": "Conocé VYB Connect, nuestra plataforma para gestión de obras y operaciones. También creamos sitios web, sistemas a medida e integraciones."
     },
     "canonicalUrl": "https://vyb.vybstudydesign.workers.dev/",
     "image": "assets/vyb-logo-email.png"

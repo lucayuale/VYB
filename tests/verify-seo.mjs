@@ -12,7 +12,7 @@ assert.match(home,/id="nosotros"/);assert.match(home,/id="servicios-web"/);
 assert.match(home,/Luca Yuale/);assert.match(home,/Valentín Bertuccelli/);assert.match(home,/instagram\.com\/vyb\.webdesign/);
 assert.match(home,/id="project-grid"/);assert.match(home,/id="quote-form"/);
 const xml=await read('sitemap.xml');
-const pages=[['es/nosotros/','en/about/'],['es/diseno-web/','en/web-design/'],['es/reservas-online/','en/online-booking/'],['es/desarrollo-web-personalizado/','en/custom-web-development/']];
+const pages=[['es/nosotros/','en/about/'],['es/diseno-web/','en/web-design/'],['es/reservas-online/','en/online-booking/'],['es/desarrollo-web-personalizado/','en/custom-web-development/'],['es/connect/','en/connect/']];
 for(const [es,en] of pages){
  for(const [lang,p] of [['es',es],['en',en]]){
   await access(path.join(root,p,'index.html'));
@@ -21,15 +21,15 @@ for(const [es,en] of pages){
   assert.ok(html.includes(`<link rel="canonical" href="${site+p}">`));
   assert.ok(html.includes(`hreflang="es" href="${site+es}"`));
   assert.ok(html.includes(`hreflang="en" href="${site+en}"`));
-  assert.ok(html.includes('/#contacto'));
+  assert.ok(p.endsWith('/connect/') ? html.includes('mailto:vybstudydesign@gmail.com?subject=') : html.includes('/#contacto'));
   assert.ok(html.includes('vybstudydesign@gmail.com'));
   assert.ok(xml.includes(`<loc>${site+p}</loc>`));
  }
 }
-assert.equal((xml.match(/<url>/g)||[]).length,9);
+assert.equal((xml.match(/<url>/g)||[]).length,1 + pages.length * 2);
 assert.match(await read('robots.txt'),/Sitemap: https:\/\/vyb\.vybstudydesign\.workers\.dev\/sitemap\.xml/);
 assert.match(await read('app.js'),/data-local-href-en/);
 assert.match(await read('content.js'),/aboutDescription/);
 assert.match(await read('styles.css'),/\.about-vyb/);
 assert.match(await read('seo-pages.css'),/\.seo-hero/);
-console.log('PASS: Search Console tag, honest team, original 10 demos and contact, 8 bilingual SEO pages, canonical/hreflang, sitemap and designs.');
+console.log('PASS: Search Console tag, honest team, original 10 demos and contact, 10 bilingual marketing pages, canonical/hreflang, sitemap and designs.');

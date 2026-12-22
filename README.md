@@ -1,4 +1,22 @@
-# VYB — Web oficial optimizada, 6 de noviembre de 2026
+# VYB — Web oficial
+
+## Actualización comercial · VYB Connect
+
+La portada presenta dos líneas: VYB Connect para gestión de obras y operaciones, y VYB Studio para sitios web, sistemas e integraciones a medida. Connect cuenta con páginas en `/es/connect/` y `/en/connect/`, y el acceso corto `/connect/` usa el idioma guardado. Los botones para demostración e implementación abren un correo al contacto oficial de VYB con campos sugeridos para la consulta. Se conserva el formulario de presupuesto existente para los servicios del estudio.
+
+### Publicación
+
+Extraé el ZIP y copiá su contenido en la raíz del repositorio oficial, donde ya existe `index.html`. Conservá la configuración de despliegue de Cloudflare y hacé el commit en la rama vinculada. Esta entrega es estática y no requiere instalar dependencias ni configurar un comando de compilación. Si editás el contenido de portada en el futuro, podés correr `node tools/prepare.mjs` para sincronizar el HTML inicial en inglés y sus metadatos.
+
+### Archivos de esta actualización
+
+- `index.html`, `content.js` y `config.js` actualizan la portada, el menú, los servicios, las traducciones y los metadatos.
+- `es/connect/index.html` y `en/connect/index.html` son las páginas del producto y `connect/index.html` ofrece un acceso corto. `connect.css` adapta sus componentes a la identidad de VYB y `connect.js` conserva la elección de idioma.
+- `sitemap.xml` publica las dos nuevas rutas para indexación.
+- `tests/verify-seo.mjs`, `tests/verify-responsive.mjs` y `tests/verify-motion-catalog.mjs` se ajustaron para cubrir los nuevos destinos y los metadatos sin perder las comprobaciones anteriores.
+
+El contenido de Connect describe flujos respaldados por el recorrido de obra del prototipo. Las capturas del entorno de prueba usan datos ficticios y están en `assets/connect-overview.jpg` y `assets/connect-materials.jpg`. La web comercial no incluye el código de la aplicación.
+
 
 ## Actualización del catálogo · MOVEFORM
 
