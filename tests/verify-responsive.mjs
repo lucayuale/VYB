@@ -15,7 +15,7 @@ for(const[path,lang,hash,mode]of routes){
  context.localStorage.setItem=()=>{throw Error('storage blocked')};vm.runInNewContext(navigation,context);assert.ok(target);
 }
 const html=await read('index.html');for (const [,lang,href] of html.matchAll(/data-local-href-(en|es)="([^"]+)"/g)) {
- assert.ok(href.startsWith('#') || [lang+'/connect/', lang+'/connect/#implementacion'].includes(href) || href.startsWith('mailto:vybstudydesign@gmail.com?subject='));
+ assert.ok(href.startsWith('#') || [lang+'/connect/', lang+'/connect/#implementacion', lang+'/connect/?consulta=demo#contacto'].includes(href) || href.startsWith('mailto:vybstudydesign@gmail.com?subject='));
 }
 assert.match(app,/history\.replaceState/);
 console.log('PASS: shrinkable mobile grids, scrollable viewport-limited menu, eight same-page legacy routes in ES/EN (including blocked storage), local section links.');

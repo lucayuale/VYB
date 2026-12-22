@@ -21,7 +21,7 @@ for(const [es,en] of pages){
   assert.ok(html.includes(`<link rel="canonical" href="${site+p}">`));
   assert.ok(html.includes(`hreflang="es" href="${site+es}"`));
   assert.ok(html.includes(`hreflang="en" href="${site+en}"`));
-  assert.ok(p.endsWith('/connect/') ? html.includes('mailto:vybstudydesign@gmail.com?subject=') : html.includes('/#contacto'));
+  assert.ok(p.endsWith('/connect/') ? html.includes('mailto:vybstudydesign@gmail.com') && html.includes('id="connect-form"') : html.includes('/#contacto'));
   assert.ok(html.includes('vybstudydesign@gmail.com'));
   assert.ok(xml.includes(`<loc>${site+p}</loc>`));
  }

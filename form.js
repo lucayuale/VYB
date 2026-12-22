@@ -24,13 +24,16 @@
     const endpoint = getEndpoint(config);
     if (!endpoint) return {status:'pending'};
     if (values._gotcha) return {status:'error'};
+    return submitPayload(endpoint, {name:values.fullName.trim(),email:values.email.trim(),business:(values.business || '').trim(),service:values.service,description:values.description.trim(),language:values.language === 'es' ? 'es' : 'en',_subject:'VYB — Quote request',_gotcha:''}, options);
+  }
+  async function submitPayload(endpoint, payload, options = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), options.timeoutMs || 15000);
     try {
       const request = options.fetchImpl || fetch;
       const response = await request(endpoint, {
         method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'},
-        body:JSON.stringify({name:values.fullName.trim(),email:values.email.trim(),business:(values.business || '').trim(),service:values.service,description:values.description.trim(),language:values.language === 'es' ? 'es' : 'en',_subject:'VYB — Quote request',_gotcha:''}),
+        body:JSON.stringify(payload),
         signal:controller.signal, redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'
       });
       const result = await response.json().catch(() => null);
@@ -38,10 +41,11 @@
     } catch { return {status:'network'}; }
     finally { clearTimeout(timer); }
   }
-  window.VYB_FORM_HELPERS = {validate,getEndpoint,send,emailValid};
+  window.VYB_FORM_HELPERS = {validate,getEndpoint,send,emailValid,submitPayload};
   if (typeof document === 'undefined') return;
   const config = window.VYB_CONFIG;
   const form = document.querySelector('#quote-form');
+  if (!form) return;
   const submit = document.querySelector('#form-submit');
   const status = document.querySelector('#form-status');
   form.removeAttribute('inert');
